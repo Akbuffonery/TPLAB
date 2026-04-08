@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Калькулятор</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h1>🧮 Калькулятор</h1>
+            <p>Выполните арифметические операции</p>
+        </div>
+
+        <div class="calculator-content">
+            @RenderBody()
+        </div>
+
+        <div class="calculator-footer">
+            <p>&copy; @DateTime.Now.Year - ASP.NET Core MVC</p>
+        </div>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

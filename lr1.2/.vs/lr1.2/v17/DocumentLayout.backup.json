@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\controllers\\calculatorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\controllers\\calculatorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\views\\calculator\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\views\\calculator\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\models\\calculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\models\\calculatormodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|c:\\users\\asus\\desktop\\tplab\\lr1.2\\lr1.2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{437BD458-5E17-4381-90A5-47F76C5FEA96}|lr1.2\\lr1.2.csproj|solutionrelative:lr1.2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Program.cs",
+              "RelativeDocumentMoniker": "lr1.2\\Program.cs",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Program.cs",
+              "RelativeToolTip": "lr1.2\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T09:08:14.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CalculatorController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Controllers\\CalculatorController.cs",
+              "RelativeDocumentMoniker": "lr1.2\\Controllers\\CalculatorController.cs",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Controllers\\CalculatorController.cs",
+              "RelativeToolTip": "lr1.2\\Controllers\\CalculatorController.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAYwEoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T07:49:14.42Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "lr1.2\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "lr1.2\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T07:51:59.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "lr1.2\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "lr1.2\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAowB0AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T07:50:27.93Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CalculatorModel.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Models\\CalculatorModel.cs",
+              "RelativeDocumentMoniker": "lr1.2\\Models\\CalculatorModel.cs",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Models\\CalculatorModel.cs",
+              "RelativeToolTip": "lr1.2\\Models\\CalculatorModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAowBIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T07:49:52.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\Calculator\\Index.cshtml",
+              "RelativeDocumentMoniker": "lr1.2\\Views\\Calculator\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr1.2\\lr1.2\\Views\\Calculator\\Index.cshtml",
+              "RelativeToolTip": "lr1.2\\Views\\Calculator\\Index.cshtml",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAowIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T07:51:10.937Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

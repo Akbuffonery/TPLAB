@@ -1,0 +1,138 @@
+﻿@model CalculatorMVC.Models.CalculatorModel
+
+@{
+    ViewData["Title"] = "Калькулятор";
+}
+
+@section Styles {
+        <style>
+            .form-group { margin-bottom: 15px; }
+            label { display: block; margin-bottom: 5px; font-weight: bold; }
+            input[type="text"] {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                box-sizing: border-box;
+            }
+            .radio-group { display: flex; gap: 15px; margin-top: 5px; }
+            .radio-group label { font-weight: normal; display: inline; }
+            .button-group { display: flex; gap: 10px; margin: 20px 0; }
+            button {
+                flex: 1;
+                padding: 10px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+            }
+            .btn-calculate { background: #007bff; color: white; }
+            .btn-clear { background: #dc3545; color: white; }
+            .result-box {
+                text-align: center;
+                padding: 15px;
+                background: #e9ecef;
+                border-radius: 5px;
+                margin-top: 20px;
+            }
+            .result-value { font-size: 24px; font-weight: bold; color: #28a745; }
+            .message {
+                margin-top: 15px;
+                padding: 10px;
+                background: #e3f2fd;
+                border-radius: 5px;
+            }
+            .error { color: red; font-size: 12px; margin-top: 5px; }
+        </style>
+}
+
+@using (Html.BeginForm())
+{
+        <div class="form-group">
+        @Html.LabelFor(m => m.Operand1, "Первое число (целое):")
+        @Html.TextBoxFor(m => m.Operand1, new { type = "text", placeholder = "Введите целое число" })
+        @Html.ValidationMessageFor(m => m.Operand1, "", new { @class = "error" })
+        </div>
+
+        <div class="form-group">
+        @Html.LabelFor(m => m.Operand2, "Второе число (десятичное):")
+        @Html.TextBoxFor(m => m.Operand2, new { type = "text", placeholder = "Например: 1.5 или 2,7" })
+        @Html.ValidationMessageFor(m => m.Operand2, "", new { @class = "error" })
+        </div>
+
+        <div class="form-group">
+            <label>Операция:</label>
+            <div class="radio-group">
+                <label>@Html.RadioButtonFor(m => m.Operation, "+") +</label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "-") -</label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "*") *</label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "/") /</label>
+            </div>
+        @Html.ValidationMessageFor(m => m.Operation, "", new { @class = "error" })
+        </div>
+
+        <div class="button-group">
+            <button type="submit" name="button" value="calculate" class="btn-calculate">Вычислить</button>
+            <button type="submit" name="button" value="clear" class="btn-clear">Очистить</button>
+        </div>
+
+        <div class="result-box">
+            <div class="result-value">@Model.Result</div>
+        </div>
+
+    @if (ViewBag.Message != null)
+    {
+                <div class="message">
+            @ViewBag.Message
+                </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "error" })
+}
+
+@section Scripts {
+        <script>
+            // Валидация на клиенте
+            document.querySelector('form').addEventListener('submit', function(e) {
+                var button = document.activeElement.value;
+                var operand1 = document.querySelector('#Operand1').value;
+                var operand2 = document.querySelector('#Operand2').value;
+                var operation = document.querySelector('input[name="Operation"]:checked');
+
+                if (button === 'calculate') {
+                    if (!operand1 && operand1 !== '0') {
+                        alert('Введите первое число');
+                        e.preventDefault();
+                        return false;
+                    }
+                    if (!operand2 && operand2 !== '0') {
+                        alert('Введите второе число');
+                        e.preventDefault();
+                        return false;
+                    }
+                    // Проверка, что второе число - корректное десятичное
+                    var num2 = parseFloat(operand2.replace(',', '.'));
+                    if (isNaN(num2)) {
+                        alert('Введите корректное десятичное число');
+                        e.preventDefault();
+                        return false;
+                    }
+                    if (!operation) {
+                        alert('Выберите операцию');
+                        e.preventDefault();
+                        return false;
+                    }
+                    if (operation.value === '/' && num2 === 0) {
+                        alert('Деление на ноль невозможно!');
+                        e.preventDefault();
+                        return false;
+                    }
+                }
+            });
+
+            // Автоматическая замена запятой на точку при вводе
+            document.querySelector('#Operand2').addEventListener('input', function(e) {
+                // Можно оставить как есть, контроллер обработает оба варианта
+            });
+        </script>
+}

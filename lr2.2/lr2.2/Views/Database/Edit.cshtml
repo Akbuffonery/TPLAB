@@ -1,0 +1,103 @@
+﻿@model LabDB.Models.DBModel 
+
+@{
+    ViewData["Title"] = "Редактирование базы данных";
+}
+
+<h1>Редактирование базы данных</h1>
+
+<div class="alert alert-info">
+    <strong>ID записи:</strong> @Model.Id
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            @Html.LabelForModel("Редактирование информации", new { @class = "h4 mb-3" })
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DatabaseName, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.DatabaseName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.DatabaseName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DBMS_Type, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.DBMS_Type,
+                                     new SelectList(new[] { "Microsoft SQL Server", "PostgreSQL", "MySQL", "Oracle", "MongoDB", "SQLite", "MariaDB" }, Model.DBMS_Type),
+                                     "Выберите тип СУБД",
+                                     new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.DBMS_Type, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.CreationDate, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.CreationDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(model => model.CreationDate, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.SizeInMB, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.SizeInMB, new { htmlAttributes = new { @class = "form-control", step = "0.1" } })
+                        @Html.ValidationMessageFor(model => model.SizeInMB, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.TableCount, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.TableCount, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TableCount, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input" })
+                        @Html.LabelFor(model => model.IsActive, new { @class = "form-check-label" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Description, new { @class = "form-label" })
+                        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 5 })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Version, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.Version, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Version, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info">Просмотр</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning bg-opacity-25">
+            <div class="card-header">
+                <strong>Внимание!</strong>
+            </div>
+            <div class="card-body">
+                <p>Вы редактируете запись с ID = <strong>@Model.Id</strong></p>
+                <hr>
+                <p>После сохранения изменения будут применены к текущему экземпляру в массиве.</p>
+                <p>Текущий индекс в Session: <strong>@Context.Session.GetInt32("CurrentIndex")</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,191 @@
+﻿@model lr2._3.Models.DBModel
+
+@{
+    ViewData["Title"] = "Добавление базы данных";
+}
+
+<h1><i class="fas fa-plus-circle"></i> Добавить новую базу данных</h1>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Главная</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Добавление</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <i class="fas fa-info-circle"></i> Основная информация
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DatabaseName, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.DatabaseName, new { htmlAttributes = new { @class = "form-control", placeholder = "Введите название базы данных" } })
+                        @Html.ValidationMessageFor(model => model.DatabaseName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DBMS_Type, new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.DBMS_Type,
+                                     new SelectList(new[] { "Microsoft SQL Server", "PostgreSQL", "MySQL", "Oracle", "MongoDB", "SQLite", "MariaDB" }),
+                                     "Выберите тип СУБД",
+                                     new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.DBMS_Type, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Version, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.Version, new { htmlAttributes = new { @class = "form-control", placeholder = "Например: 2019, 13.0, 8.0" } })
+                        @Html.ValidationMessageFor(model => model.Version, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.CreationDate, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.CreationDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(model => model.CreationDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-info text-white">
+                    <i class="fas fa-chart-bar"></i> Технические характеристики
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.SizeInMB, new { @class = "form-label fw-bold" })
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.SizeInMB, new { htmlAttributes = new { @class = "form-control", step = "0.1", placeholder = "0" } })
+                            <span class="input-group-text">МБ</span>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.SizeInMB, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.TableCount, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.TableCount, new { htmlAttributes = new { @class = "form-control", placeholder = "1" } })
+                        @Html.ValidationMessageFor(model => model.TableCount, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Port, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.Port, new { htmlAttributes = new { @class = "form-control", placeholder = "1433" } })
+                        @Html.ValidationMessageFor(model => model.Port, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-warning">
+                    <i class="fas fa-cog"></i> Дополнительные настройки
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.AdminName, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.AdminName, new { htmlAttributes = new { @class = "form-control", placeholder = "Введите имя администратора" } })
+                        @Html.ValidationMessageFor(model => model.AdminName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input" })
+                        @Html.LabelFor(model => model.IsActive, new { @class = "form-check-label fw-bold" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.HasBackup, new { @class = "form-check-input", id = "HasBackup" })
+                        @Html.LabelFor(model => model.HasBackup, new { @class = "form-check-label fw-bold" })
+                    </div>
+
+                    <div class="mb-3" id="backupDateDiv" style="display: none;">
+                        @Html.LabelFor(model => model.LastBackupDate, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.LastBackupDate, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+                        @Html.ValidationMessageFor(model => model.LastBackupDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-secondary text-white">
+                    <i class="fas fa-align-left"></i> Описание
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Description, new { @class = "form-label fw-bold" })
+                        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 5, placeholder = "Введите подробное описание структуры базы данных..." })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        <div class="form-text" id="descriptionCounter">
+                            <span id="descriptionLength">0</span> / 500 символов
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-4 mb-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-lightbulb"></i> Подсказка
+            </div>
+            <div class="card-body">
+                <h6>Требования к заполнению:</h6>
+                <ul class="small">
+                    <li>Название БД - обязательно, от 2 до 100 символов</li>
+                    <li>Тип СУБД - выберите из списка</li>
+                    <li>Версия - формат: 2019, 13.0, 8.0</li>
+                    <li>Размер - от 0 до 999999 МБ</li>
+                    <li>Количество таблиц - от 1 до 1000</li>
+                    <li>Порт - от 1 до 65535</li>
+                    <li>Описание - не более 500 символов</li>
+                </ul>
+                <hr>
+                <div class="alert alert-info small">
+                    <i class="fas fa-info-circle"></i> Поля с <span class="text-danger">*</span> обязательны для заполнения
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+        <script>
+            $(document).ready(function() {
+                $('#Description').on('input', function() {
+                    var length = $(this).val().length;
+                    $('#descriptionLength').text(length);
+                    if (length > 500) {
+                        $('#descriptionCounter').addClass('text-danger');
+                    } else {
+                        $('#descriptionCounter').removeClass('text-danger');
+                    }
+                });
+                $('#Description').trigger('input');
+
+                $('#HasBackup').change(function() {
+                    if ($(this).is(':checked')) {
+                        $('#backupDateDiv').show();
+                    } else {
+                        $('#backupDateDiv').hide();
+                        $('#LastBackupDate').val('');
+                    }
+                });
+            });
+        </script>
+}
