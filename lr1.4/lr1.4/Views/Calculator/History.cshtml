@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "История операций";
+
+    // ПОЛУЧАЕМ ИСХОДНУЮ СТРОКУ ИЗ ViewBag
+    string lastOperation = ViewBag.LastOperation;
+    string processedOperation = "";
+
+    // ОБРАБОТКА СТРОКИ (если данные есть)
+    if (!string.IsNullOrEmpty(lastOperation))
+    {
+        // 1. ЗАМЕНЯЕМ СИМВОЛ ОПЕРАЦИИ НА СЛОВЕСНЫЙ АНАЛОГ (вариант А)
+        processedOperation = lastOperation;
+
+        if (processedOperation.Contains("+"))
+        {
+            processedOperation = processedOperation.Replace("+", " плюс ");
+        }
+        else if (processedOperation.Contains("-"))
+        {
+            processedOperation = processedOperation.Replace("-", " минус ");
+        }
+        else if (processedOperation.Contains("×"))
+        {
+            processedOperation = processedOperation.Replace("×", " умножить на ");
+        }
+        else if (processedOperation.Contains("/"))
+        {
+            processedOperation = processedOperation.Replace("/", " разделить на ");
+        }
+
+        // 2. ПРИМЕНЯЕМ PadRight() ДЛЯ ВЫРАВНИВАНИЯ (добавляем пробелы справа до 30 символов)
+        string originalPart = lastOperation;
+        string processedPart = processedOperation;
+
+        // Используем PadRight для форматирования
+        string formattedOriginal = originalPart.PadRight(35);
+        string formattedProcessed = processedPart.PadRight(45);
+
+        // Сохраняем обработанные строки для вывода
+        ViewBag.FormattedOriginal = formattedOriginal;
+        ViewBag.FormattedProcessed = formattedProcessed;
+        ViewBag.ProcessedOperation = processedOperation;
+    }
+}
+
+<style>
+    .history-container {
+        text-align: center;
+    }
+
+    .operation-card {
+        background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 20px 0;
+        border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+
+    .operation-title {
+        font-size: 1.2em;
+        color: #888;
+        margin-bottom: 20px;
+    }
+
+    .operation-expression {
+        font-size: 2em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 20px 0;
+        font-family: monospace;
+    }
+
+    .original-operation {
+        font-size: 1.2em;
+        color: #888;
+        margin: 10px 0;
+        font-family: monospace;
+        background: rgba(0,0,0,0.3);
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .processed-operation {
+        font-size: 1.4em;
+        color: #ff6b6b;
+        margin: 15px 0;
+        font-family: monospace;
+        background: rgba(255, 107, 107, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+    .back-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .details {
+        text-align: left;
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 8px;
+    }
+
+    .details p {
+        margin: 8px 0;
+        color: #aaa;
+    }
+
+    .details strong {
+        color: #ff6b6b;
+    }
+
+    .processing-info {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(52, 152, 219, 0.1);
+        border-radius: 8px;
+        text-align: left;
+    }
+
+    .processing-info p {
+        margin: 5px 0;
+        color: #888;
+        font-size: 12px;
+    }
+
+    .processing-info code {
+        color: #ff6b6b;
+        background: rgba(0,0,0,0.3);
+        padding: 2px 5px;
+        border-radius: 4px;
+    }
+</style>
+
+<div class="history-container">
+    <h2>История последней операции</h2>
+
+    @if (!string.IsNullOrEmpty(ViewBag.LastOperation))
+    {
+            <div class="operation-card">
+                <div class="operation-title">Последняя выполненная операция:</div>
+
+                <!-- ОРИГИНАЛЬНАЯ СТРОКА -->
+                <div class="original-operation">
+                    📄 Оригинал: @ViewBag.LastOperation
+                </div>
+
+                <!-- ОБРАБОТАННАЯ СТРОКА (с заменой операции на словесный аналог) -->
+                <div class="processed-operation">
+                    ✨ Словесный аналог: @ViewBag.ProcessedOperation
+                </div>
+
+                <!-- ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ОБ ОБРАБОТКЕ -->
+                <div class="processing-info">
+                    <p><strong>🔧 Обработка строки:</strong></p>
+                    <p>• Метод <code>Replace()</code>: замена символа операции на словесный аналог</p>
+                    <p>• Было: <code>@ViewBag.LastOperation</code></p>
+                    <p>• Стало: <code>@ViewBag.ProcessedOperation</code></p>
+                    <p>• Метод <code>PadRight()</code>: выравнивание строк (добавление пробелов)</p>
+                    <p>• Результат <code>PadRight(35)</code>: <code>@ViewBag.FormattedOriginal</code> (длина: @(ViewBag.FormattedOriginal?.Length ?? 0))</p>
+                </div>
+
+                <div class="details">
+                    <p><strong>📊 Детали:</strong></p>
+                    <p>Первое число: <strong>@ViewBag.LastOperand1</strong></p>
+                    <p>Второе число: <strong>@ViewBag.LastOperand2</strong></p>
+                    <p>Операция: <strong>@ViewBag.LastOperationSymbol</strong></p>
+                    <p>Результат: <strong>@ViewBag.LastResult</strong></p>
+                </div>
+            </div>
+    }
+    else
+    {
+            <div class="no-data">
+                <p>😕 Нет данных о выполненных операциях</p>
+                <p>Выполните хотя бы одно вычисление на главной странице</p>
+            </div>
+    }
+
+    <div>
+        @Html.ActionLink("← Вернуться к калькулятору", "Index", "Calculator", null, new { @class = "back-link" })
+    </div>
+</div>

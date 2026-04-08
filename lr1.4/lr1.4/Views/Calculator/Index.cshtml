@@ -1,0 +1,65 @@
+﻿@model CalculatorMVC.Models.CalculatorModel
+
+@{
+    ViewData["Title"] = "Калькулятор";
+}
+
+@using (Html.BeginForm())
+{
+        <div class="form-group">
+        @Html.LabelFor(m => m.Operand1, "Первое число:")
+        @Html.TextBoxFor(m => m.Operand1, new { @class = "textBoxStyle", type = "number", step = "any", placeholder = "Введите число" })
+        @Html.ValidationMessageFor(m => m.Operand1)
+        </div>
+
+        <div class="form-group">
+        @Html.LabelFor(m => m.Operand2, "Второе число (должно совпадать с первым):")
+        @Html.TextBoxFor(m => m.Operand2, new { @class = "textBoxStyle", type = "number", step = "any", placeholder = "Введите число, равное первому" })
+        @Html.ValidationMessageFor(m => m.Operand2)
+        </div>
+
+        <div class="form-group">
+            <label>Операция:</label>
+            <div class="radio-group">
+                <label>@Html.RadioButtonFor(m => m.Operation, "+") <span>➕ Сложение (+)</span></label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "-") <span>➖ Вычитание (-)</span></label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "*") <span>✖️ Умножение (*)</span></label>
+                <label>@Html.RadioButtonFor(m => m.Operation, "/") <span>➗ Деление (/)</span></label>
+            </div>
+        @Html.ValidationMessageFor(m => m.Operation)
+        </div>
+
+        <div class="button-group">
+            <button type="submit" name="button" value="calculate" class="btn btn-calculate">
+                🚀 Вычислить
+            </button>
+            <button type="submit" name="button" value="clear" class="btn btn-clear">
+                🗑️ Очистить
+            </button>
+        </div>
+
+        <div class="result-box">
+            <h3>Результат:</h3>
+            <div class="result-value">@Model.Result</div>
+        </div>
+
+    @if (ViewBag.Message != null)
+    {
+        string msgClass = ViewBag.MessageType == "success" ? "message-success" :
+                         (ViewBag.MessageType == "warning" ? "message-warning" : "message-info");
+                <div class="@msgClass">
+                    <strong>ℹ️</strong> @ViewBag.Message
+                </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+
+        <div class="history-link">
+        @Html.ActionLink("📜 Посмотреть историю последней операции", "History", "Calculator")
+        </div>
+
+        <div class="info-text">
+            💡 Второе число должно совпадать с первым (атрибут Compare)<br>
+            📊 Результаты автоматически сравниваются с предыдущим вычислением
+        </div>
+}

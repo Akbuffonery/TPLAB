@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\views\\database\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\views\\database\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\views\\database\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\views\\database\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\views\\database\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\views\\database\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\views\\database\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\views\\database\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\controllers\\dbcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\controllers\\dbcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|c:\\users\\asus\\desktop\\tplab\\lr2\\lr2\\models\\dbmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77DD49FD-80AB-493F-BD42-708F6CD5F8D2}|lr2\\lr2.csproj|solutionrelative:lr2\\models\\dbmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Edit.cshtml",
+              "RelativeDocumentMoniker": "lr2\\Views\\Database\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Edit.cshtml",
+              "RelativeToolTip": "lr2\\Views\\Database\\Edit.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAuwCMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T18:44:48.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Create.cshtml",
+              "RelativeDocumentMoniker": "lr2\\Views\\Database\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Create.cshtml",
+              "RelativeToolTip": "lr2\\Views\\Database\\Create.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwCEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T18:44:17.346Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Details.cshtml",
+              "RelativeDocumentMoniker": "lr2\\Views\\Database\\Details.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Details.cshtml",
+              "RelativeToolTip": "lr2\\Views\\Database\\Details.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAuwDcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T18:43:48.096Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Index.cshtml",
+              "RelativeDocumentMoniker": "lr2\\Views\\Database\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Views\\Database\\Index.cshtml",
+              "RelativeToolTip": "lr2\\Views\\Database\\Index.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAuwD8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T18:43:01.813Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DBControl.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Controllers\\DBControl.cs",
+              "RelativeDocumentMoniker": "lr2\\Controllers\\DBControl.cs",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Controllers\\DBControl.cs",
+              "RelativeToolTip": "lr2\\Controllers\\DBControl.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T18:39:20.78Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DBModel.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Models\\DBModel.cs",
+              "RelativeDocumentMoniker": "lr2\\Models\\DBModel.cs",
+              "ToolTip": "C:\\Users\\Asus\\Desktop\\TPLAB\\lr2\\lr2\\Models\\DBModel.cs",
+              "RelativeToolTip": "lr2\\Models\\DBModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T18:38:34.887Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

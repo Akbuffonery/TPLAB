@@ -1,0 +1,30 @@
+﻿@model CalculatorMVC.Models.CalculatorModel
+
+@using (Html.BeginForm())
+{
+        <div>
+        @Html.LabelFor(m => m.Operand1)
+        @Html.TextBoxFor(m => m.Operand1)
+        </div>
+
+        <div>
+        @Html.LabelFor(m => m.Operand2)
+        @Html.TextBoxFor(m => m.Operand2)
+        </div>
+
+        <div>
+            <label>Операция:</label><br />
+
+        @Html.RadioButtonFor(m => m.Operation, "+") <span>+</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "-") <span>-</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "*") <span>*</span><br />
+        @Html.RadioButtonFor(m => m.Operation, "/") <span>/</span>
+        </div>
+
+        <br />
+        <input type="submit" value="Вычислить" />
+
+        <div>
+            <h3>Результат: @Model.Result</h3>
+        </div>
+}

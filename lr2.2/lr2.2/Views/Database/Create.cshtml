@@ -1,0 +1,101 @@
+﻿@model LabDB.Models.DBModel
+
+@{
+    ViewData["Title"] = "Добавление базы данных";
+}
+
+<h1>Добавить новую базу данных</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @Html.LabelForModel("Информация о базе данных", new { @class = "h4 mb-3" })
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DatabaseName, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.DatabaseName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.DatabaseName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DBMS_Type, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.DBMS_Type,
+                                     new SelectList(new[] { "Microsoft SQL Server", "PostgreSQL", "MySQL", "Oracle", "MongoDB", "SQLite", "MariaDB" }),
+                                     "Выберите тип СУБД",
+                                     new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.DBMS_Type, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.CreationDate, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.CreationDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(model => model.CreationDate, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.SizeInMB, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.SizeInMB, new { htmlAttributes = new { @class = "form-control", step = "0.1" } })
+                        @Html.ValidationMessageFor(model => model.SizeInMB, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.TableCount, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.TableCount, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TableCount, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input" })
+                        @Html.LabelFor(model => model.IsActive, new { @class = "form-check-label" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Description, new { @class = "form-label" })
+                        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 5, placeholder = "Введите описание структуры БД..." })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Version, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.Version, new { htmlAttributes = new { @class = "form-control", placeholder = "Например: 2019, 13.0, 8.0" } })
+                        @Html.ValidationMessageFor(model => model.Version, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-header">
+                <strong>Подсказка</strong>
+            </div>
+            <div class="card-body">
+                <p>Заполните все поля формы для добавления новой базы данных в систему.</p>
+                <hr>
+                <strong>Требования:</strong>
+                <ul>
+                    <li>Название БД - обязательное поле</li>
+                    <li>Тип СУБД - выберите из списка</li>
+                    <li>Размер - от 0 до 999999 МБ</li>
+                    <li>Количество таблиц - от 1 до 1000</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

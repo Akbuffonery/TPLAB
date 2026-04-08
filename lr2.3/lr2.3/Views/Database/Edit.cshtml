@@ -1,0 +1,204 @@
+﻿@model lr2._3.Models.DBModel
+
+@{
+    ViewData["Title"] = "Редактирование базы данных";
+}
+
+<h1><i class="fas fa-edit"></i> Редактирование базы данных</h1>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Главная</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">Детали</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Редактирование</li>
+    </ol>
+</nav>
+
+@if (TempData["Success"] != null)
+{
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+}
+
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i>
+    <strong>ID записи:</strong> @Model.Id |
+    <strong>Дата создания:</strong> @Model.CreationDate.ToString("yyyy-MM-dd")
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <i class="fas fa-info-circle"></i> Основная информация
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DatabaseName, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.DatabaseName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.DatabaseName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.DBMS_Type, new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.DBMS_Type,
+                                     new SelectList(new[] { "Microsoft SQL Server", "PostgreSQL", "MySQL", "Oracle", "MongoDB", "SQLite", "MariaDB" }, Model.DBMS_Type),
+                                     "Выберите тип СУБД",
+                                     new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.DBMS_Type, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Version, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.Version, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Version, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.CreationDate, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.CreationDate, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                        @Html.ValidationMessageFor(model => model.CreationDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-info text-white">
+                    <i class="fas fa-chart-bar"></i> Технические характеристики
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.SizeInMB, new { @class = "form-label fw-bold" })
+                        <div class="input-group">
+                            @Html.EditorFor(model => model.SizeInMB, new { htmlAttributes = new { @class = "form-control", step = "0.1" } })
+                            <span class="input-group-text">МБ</span>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.SizeInMB, "", new { @class = "text-danger" })
+                        <div class="form-text">
+                            В GB: @lr2._3.Controllers.DatabaseController.FormatSize(Model.SizeInMB, "GB")
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.TableCount, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.TableCount, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TableCount, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Port, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.Port, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Port, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-warning">
+                    <i class="fas fa-cog"></i> Дополнительные настройки
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.AdminName, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.AdminName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.AdminName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input" })
+                        @Html.LabelFor(model => model.IsActive, new { @class = "form-check-label fw-bold" })
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        @Html.CheckBoxFor(model => model.HasBackup, new { @class = "form-check-input", id = "HasBackup" })
+                        @Html.LabelFor(model => model.HasBackup, new { @class = "form-check-label fw-bold" })
+                    </div>
+
+                    <div class="mb-3" id="backupDateDiv" style="@(Model.HasBackup ? "display: block;" : "display: none;")">
+                        @Html.LabelFor(model => model.LastBackupDate, new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.LastBackupDate, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+                        @Html.ValidationMessageFor(model => model.LastBackupDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-secondary text-white">
+                    <i class="fas fa-align-left"></i> Описание
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.Description, new { @class = "form-label fw-bold" })
+                        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 5 })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        <div class="form-text" id="descriptionCounter">
+                            <span id="descriptionLength">@(Model.Description?.Length ?? 0)</span> / 500 символов
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-4 mb-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Сохранить изменения
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info btn-lg">
+                    <i class="fas fa-eye"></i> Просмотр
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <i class="fas fa-exclamation-triangle"></i> Внимание!
+            </div>
+            <div class="card-body">
+                <p>Вы редактируете запись с ID = <strong>@Model.Id</strong></p>
+                <p>Название БД: <strong>@Model.DatabaseName</strong></p>
+                <hr>
+                <p>После сохранения изменения будут применены к текущему экземпляру в массиве.</p>
+                <p>Текущий индекс в Session: <strong>@Context.Session.GetInt32("CurrentIndex")</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+        <script>
+            $(document).ready(function() {
+                $('#Description').on('input', function() {
+                    var length = $(this).val().length;
+                    $('#descriptionLength').text(length);
+                    if (length > 500) {
+                        $('#descriptionCounter').addClass('text-danger');
+                    } else {
+                        $('#descriptionCounter').removeClass('text-danger');
+                    }
+                });
+
+                $('#HasBackup').change(function() {
+                    if ($(this).is(':checked')) {
+                        $('#backupDateDiv').show();
+                    } else {
+                        $('#backupDateDiv').hide();
+                        $('#LastBackupDate').val('');
+                    }
+                });
+            });
+        </script>
+}

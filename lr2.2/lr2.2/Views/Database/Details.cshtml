@@ -1,0 +1,57 @@
+﻿@model LabDB.Models.DBModel
+
+@{
+    ViewData["Title"] = "Детали базы данных";
+}
+
+<h1>Детальная информация</h1>
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h3>@Html.DisplayFor(model => model.DatabaseName)</h3>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.LabelFor(model => model.Id)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.DatabaseName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.DatabaseName)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.DBMS_Type)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.DBMS_Type)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.CreationDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CreationDate)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.SizeInMB)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.SizeInMB) МБ</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.TableCount)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.TableCount)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.IsActive)</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsActive)
+                {
+                        <span class="badge bg-success">Активна</span>
+                }
+                else
+                {
+                        <span class="badge bg-danger">Неактивна</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.Description)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+            <dt class="col-sm-3">@Html.LabelFor(model => model.Version)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Version)</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+        <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+        <a asp-action="Current" class="btn btn-info">Текущий экземпляр</a>
+    </div>
+</div>
